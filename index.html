@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>bé eo oi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg1: #fff8f6;
+      --bg2: #ffeaf0;
+      --bg3: #ffd9e6;
+      --ink: #70434e;
+      --rose: #d94670;
+      --glow: rgba(255, 114, 150, 0.55);
+    }
+    html, body {
+      height: 100%;
+      font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at 50% 28%, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%);
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    #fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .ambient span {
+      position: absolute;
+      bottom: -24px;
+      opacity: 0;
+      animation: floatUp var(--d, 10s) linear var(--delay, 0s) infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+      15% { opacity: var(--op, 0.38); }
+      85% { opacity: var(--op, 0.38); }
+      100% { transform: translateY(-108vh) translateX(var(--dx, 18px)) scale(1.1); opacity: 0; }
+    }
+    .card {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .title-wrap {
+      position: relative;
+      height: 54px;
+      width: 100%;
+      display: grid;
+      place-items: center;
+    }
+    .msg {
+      position: absolute;
+      text-align: center;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .msg-before {
+      font-size: clamp(1.55rem, 6vw, 1.9rem);
+      font-weight: 700;
+      color: #b8536e;
+      animation: pulseText 2.6s ease-in-out infinite, fadeIn 0.8s ease forwards;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .msg-after {
+      font-size: clamp(1.75rem, 6.8vw, 2.2rem);
+      font-weight: 700;
+      color: var(--rose);
+      text-shadow: 0 0 14px var(--glow), 0 2px 10px rgba(217, 70, 112, 0.2);
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      transition: opacity 1.1s ease 0.35s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+    .card.is-open .msg-before {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.94);
+      pointer-events: none;
+    }
+    .card.is-open .msg-after {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseText {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-3px) scale(1.03); }
+    }
+    .stage {
+      width: min(78vw, 290px);
+      aspect-ratio: 280 / 320;
+      cursor: pointer;
+      outline: none;
+      display: grid;
+      place-items: center;
+      touch-action: manipulation;
+    }
+    .stage svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .gift-wobble {
+      transform-origin: 140px 270px;
+      animation: wobble 2.8s ease-in-out infinite;
+    }
+    .card.is-open .gift-wobble {
+      animation: boxBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes wobble {
+      0%, 58%, 100% { transform: rotate(0deg) scale(1); }
+      66% { transform: rotate(-4deg) scale(1.02, 0.98); }
+      74% { transform: rotate(4deg) scale(0.98, 1.02); }
+      82% { transform: rotate(-2.5deg); }
+      90% { transform: rotate(2deg); }
+    }
+    @keyframes boxBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.06, 0.93); }
+      100% { transform: scale(1); }
+    }
+    #box-lid {
+      transform-origin: 140px 178px;
+      transition: transform 0.78s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease 0.22s;
+    }
+    .card.is-open #box-lid {
+      transform: translate(28px, -104px) rotate(18deg) scale(0.88);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #cat-group {
+      opacity: 0;
+      transform-origin: 140px 190px;
+      transform: translateY(60px) scale(0.68);
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.14s, opacity 0.45s ease 0.14s;
+    }
+    .card.is-open #cat-group {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    #ear-l { transform-origin: 105px 80px; animation: earL 2.8s ease-in-out infinite; }
+    #ear-r { transform-origin: 175px 80px; animation: earR 2.8s ease-in-out infinite; }
+    @keyframes earL {
+      0%, 70%, 100% { transform: rotate(0deg); }
+      80% { transform: rotate(-7deg); }
+      90% { transform: rotate(2deg); }
+    }
+    @keyframes earR {
+      0%, 70%, 100% { transform: rotate(0deg); }
+      80% { transform: rotate(7deg); }
+      90% { transform: rotate(-2deg); }
+    }
+    .eye {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: blink 3.8s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.08); }
+    }
+    #bouquet {
+      transform-origin: 140px 192px;
+      animation: sway 3.2s ease-in-out infinite;
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    .hint {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #a86477;
+      opacity: 0.85;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      animation: hintFade 2.2s ease-in-out infinite;
+    }
+    .card.is-open .hint {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+    }
+    @keyframes hintFade {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.95; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" id="ambient"></div>
+  <canvas id="fx"></canvas>
+
+  <main class="card" id="card">
+    <div class="title-wrap">
+      <h1 class="msg msg-before">bé eo oi</h1>
+      <h1 class="msg msg-after">anh xin lũi mụi</h1>
+    </div>
+
+    <div class="stage" id="gift" role="button" tabindex="0" aria-label="Mở hộp quà">
+      <svg viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="boxGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff99ae" />
+            <stop offset="100%" stop-color="#ff7a96" />
+          </linearGradient>
+          <linearGradient id="lidGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffa6b9" />
+            <stop offset="100%" stop-color="#ff7d99" />
+          </linearGradient>
+          <linearGradient id="wrapGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffe7ef" />
+            <stop offset="100%" stop-color="#ffc9da" />
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="140" cy="288" rx="74" ry="10" fill="#e69fb2" opacity="0.28" />
+
+        <g class="gift-wobble">
+          <rect x="70" y="172" width="140" height="108" rx="14" fill="#df6b86" />
+
+          <g id="cat-group">
+            <path d="M98 195 C98 148, 182 148, 182 195 Z" fill="#fffaf6" stroke="#c89b96" stroke-width="2.4" stroke-linejoin="round" />
+
+            <g id="ear-l">
+              <path d="M98 88 L93 52 Q95 45 103 49 L124 68 Z" fill="#fffaf6" stroke="#c89b96" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M100 82 L97 58 L117 70 Z" fill="#ffb8ca" />
+            </g>
+            <g id="ear-r">
+              <path d="M182 88 L187 52 Q185 45 177 49 L156 68 Z" fill="#fffaf6" stroke="#c89b96" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M180 82 L183 58 L163 70 Z" fill="#ffb8ca" />
+            </g>
+
+            <ellipse cx="140" cy="108" rx="48" ry="42" fill="#fffaf6" stroke="#c89b96" stroke-width="2.4" />
+
+            <path d="M111 88 Q119 85 125 89" fill="none" stroke="#c89b96" stroke-width="2" stroke-linecap="round" />
+            <path d="M169 88 Q161 85 155 89" fill="none" stroke="#c89b96" stroke-width="2" stroke-linecap="round" />
+
+            <g class="eye">
+              <ellipse cx="120" cy="105" rx="7.5" ry="9" fill="#462e33" />
+              <circle cx="117.5" cy="101.5" r="2.7" fill="#ffffff" />
+              <circle cx="122.5" cy="108" r="1.4" fill="#ffffff" />
+            </g>
+            <g class="eye">
+              <ellipse cx="160" cy="105" rx="7.5" ry="9" fill="#462e33" />
+              <circle cx="157.5" cy="101.5" r="2.7" fill="#ffffff" />
+              <circle cx="162.5" cy="108" r="1.4" fill="#ffffff" />
+            </g>
+
+            <ellipse cx="105" cy="117" rx="8.5" ry="5" fill="#ff9bb4" opacity="0.58" />
+            <ellipse cx="175" cy="117" rx="8.5" ry="5" fill="#ff9bb4" opacity="0.58" />
+
+            <path d="M137 115 Q140 118 143 115 Q140 113 137 115 Z" fill="#ff89a6" />
+            <path d="M133 121 Q136.5 125 140 120 Q143.5 125 147 121" fill="none" stroke="#9b6d6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <g id="bouquet">
+              <path d="M122 154 Q114 140 125 135 Q133 142 132 154 Z" fill="#8ad1a6" stroke="#6db389" stroke-width="1.5" />
+              <path d="M158 154 Q166 140 155 135 Q147 142 148 154 Z" fill="#8ad1a6" stroke="#6db389" stroke-width="1.5" />
+              <path d="M140 148 Q140 132 149 133 Q150 144 140 150 Z" fill="#9de0b7" stroke="#6db389" stroke-width="1.5" />
+
+              <polygon points="120,152 160,152 140,192" fill="url(#wrapGrad)" stroke="#e09eb2" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M130 168 Q140 173 150 168" fill="none" stroke="#ff7a98" stroke-width="2.6" stroke-linecap="round" />
+              <circle cx="140" cy="170" r="3" fill="#ff6b8d" />
+
+              <g transform="translate(128,144)">
+                <circle cx="0" cy="-6" r="5.5" fill="#ff8aa6" />
+                <circle cx="6" cy="-2" r="5.5" fill="#ff8aa6" />
+                <circle cx="4" cy="5" r="5.5" fill="#ff8aa6" />
+                <circle cx="-4" cy="5" r="5.5" fill="#ff8aa6" />
+                <circle cx="-6" cy="-2" r="5.5" fill="#ff8aa6" />
+                <circle cx="0" cy="0" r="4" fill="#ffe082" />
+              </g>
+              <g transform="translate(152,145)">
+                <circle cx="0" cy="-5.5" r="5" fill="#ffb399" />
+                <circle cx="5.5" cy="-1.5" r="5" fill="#ffb399" />
+                <circle cx="3.5" cy="5" r="5" fill="#ffb399" />
+                <circle cx="-3.5" cy="5" r="5" fill="#ffb399" />
+                <circle cx="-5.5" cy="-1.5" r="5" fill="#ffb399" />
+                <circle cx="0" cy="0" r="3.6" fill="#fff099" />
+              </g>
+              <g transform="translate(140,134)">
+                <circle cx="0" cy="-6" r="5.5" fill="#ff6f91" />
+                <circle cx="6" cy="-2" r="5.5" fill="#ff6f91" />
+                <circle cx="4" cy="5" r="5.5" fill="#ff6f91" />
+                <circle cx="-4" cy="5" r="5.5" fill="#ff6f91" />
+                <circle cx="-6" cy="-2" r="5.5" fill="#ff6f91" />
+                <circle cx="0" cy="0" r="4" fill="#ffe082" />
+              </g>
+            </g>
+
+            <ellipse cx="117" cy="172" rx="11" ry="8.5" fill="#fffaf6" stroke="#c89b96" stroke-width="2.2" />
+            <ellipse cx="163" cy="172" rx="11" ry="8.5" fill="#fffaf6" stroke="#c89b96" stroke-width="2.2" />
+          </g>
+
+          <g id="box-front">
+            <rect x="68" y="186" width="144" height="96" rx="14" fill="url(#boxGrad)" />
+            <rect x="128" y="186" width="24" height="96" fill="#fff1e8" />
+            <rect x="68" y="186" width="144" height="10" rx="5" fill="#ff7391" opacity="0.28" />
+          </g>
+
+          <g id="box-lid">
+            <rect x="60" y="160" width="160" height="32" rx="10" fill="url(#lidGrad)" />
+            <rect x="128" y="160" width="24" height="32" fill="#fff1e8" />
+            <path d="M138 160 C112 130, 88 152, 118 160 Z" fill="#fff1e8" stroke="#f6b6c6" stroke-width="1.8" />
+            <path d="M142 160 C168 130, 192 152, 162 160 Z" fill="#fff1e8" stroke="#f6b6c6" stroke-width="1.8" />
+            <circle cx="140" cy="159" r="7" fill="#ffd4e0" stroke="#f6b6c6" stroke-width="1.8" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <p class="hint">chạm vào hộp quà nha</p>
+  </main>
+
+  <script>
+    const amb = document.getElementById('ambient');
+    const items = ['❤', '✦', '♡', '✿'];
+    const colors = ['#ff8fab', '#ffb3c6', '#ffc2d1', '#ffd166'];
+    for (let i = 0; i < 14; i++) {
+      const el = document.createElement('span');
+      el.textContent = items[i % items.length];
+      el.style.left = (5 + Math.random() * 90) + '%';
+      el.style.fontSize = (11 + Math.random() * 11) + 'px';
+      el.style.color = colors[i % colors.length];
+      el.style.setProperty('--d', (9 + Math.random() * 7) + 's');
+      el.style.setProperty('--delay', (-Math.random() * 12) + 's');
+      el.style.setProperty('--dx', ((Math.random() - 0.5) * 44) + 'px');
+      el.style.setProperty('--op', (0.22 + Math.random() * 0.25).toFixed(2));
+      amb.appendChild(el);
+    }
+
+    const canvas = document.getElementById('fx');
+    const ctx = canvas.getContext('2d');
+    const card = document.getElementById('card');
+    const gift = document.getElementById('gift');
+    let particles = [];
+    let rafId = null;
+    let opened = false;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    addEventListener('resize', resize);
+
+    function drawHeart(s) {
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.35);
+      ctx.bezierCurveTo(-s, -s * 0.35, -s * 0.5, -s, 0, -s * 0.35);
+      ctx.bezierCurveTo(s * 0.5, -s, s, -s * 0.35, 0, s * 0.35);
+      ctx.fill();
+    }
+
+    function burst(cx, cy, count) {
+      const pal = ['#ff6b8d', '#ff99b4', '#ffc2d1', '#ffd6a5', '#bde0fe', '#ffafcc'];
+      for (let i = 0; i < count; i++) {
+        const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.1;
+        const spd = 3.2 + Math.random() * 5.8;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.4,
+          g: 0.11 + Math.random() * 0.05,
+          r: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.18,
+          size: 5 + Math.random() * 6,
+          type: i % 3,
+          color: pal[i % pal.length],
+          a: 1
+        });
+      }
+      if (!rafId) tick();
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.g;
+        p.vx *= 0.99;
+        p.r += p.vr;
+        p.a -= 0.012;
+        if (p.a <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r);
+        ctx.globalAlpha = p.a;
+        ctx.fillStyle = p.color;
+        if (p.type === 0) {
+          drawHeart(p.size);
+        } else if (p.type === 1) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size * 0.75, p.size * 0.42, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.size * 0.45, -p.size * 0.25, p.size * 0.9, p.size * 0.5);
+        }
+        ctx.restore();
+      }
+      if (particles.length) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        rafId = null;
+      }
+    }
+
+    function openGift() {
+      const rect = gift.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height * 0.52;
+      if (!opened) {
+        opened = true;
+        card.classList.add('is-open');
+        burst(cx, cy, 52);
+      } else {
+        burst(cx, cy - 20, 14);
+      }
+    }
+
+    gift.addEventListener('click', openGift);
+    gift.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openGift();
+      }
+    });
+  </script>
+</body>
+</html>
