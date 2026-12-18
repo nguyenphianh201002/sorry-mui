@@ -68,41 +68,76 @@
     }
     .title-wrap {
       position: relative;
-      height: 54px;
+      height: 58px;
       width: 100%;
       display: grid;
       place-items: center;
     }
-    .msg {
+    .t-item {
       position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px) scale(0.94);
+      pointer-events: none;
+      transition: opacity 0.32s ease, transform 0.32s ease, visibility 0s linear 0.32s;
+    }
+    .msg {
       text-align: center;
       letter-spacing: 0.02em;
       white-space: nowrap;
     }
-    .msg-before {
+    .msg-1 {
       font-size: clamp(1.55rem, 6vw, 1.9rem);
       font-weight: 700;
       color: #b8536e;
       animation: pulseText 2.6s ease-in-out infinite, fadeIn 0.8s ease forwards;
-      transition: opacity 0.4s ease, transform 0.4s ease;
     }
-    .msg-after {
+    .msg-2 {
       font-size: clamp(1.75rem, 6.8vw, 2.2rem);
       font-weight: 700;
       color: var(--rose);
       text-shadow: 0 0 14px var(--glow), 0 2px 10px rgba(217, 70, 112, 0.2);
-      opacity: 0;
-      transform: translateY(14px) scale(0.92);
-      transition: opacity 1.1s ease 0.35s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
     }
-    .card.is-open .msg-before {
-      opacity: 0;
-      transform: translateY(-10px) scale(0.94);
-      pointer-events: none;
+    .msg-3 {
+      font-size: clamp(1.32rem, 5.5vw, 1.75rem);
+      font-weight: 700;
+      color: #c83e66;
+      text-shadow: 0 2px 10px rgba(217, 70, 112, 0.14);
     }
-    .card.is-open .msg-after {
+    .msg-4 {
+      font-size: clamp(1.9rem, 7.5vw, 2.4rem);
+      font-weight: 700;
+      color: #e03568;
+      text-shadow: 0 0 18px rgba(255, 102, 146, 0.65), 0 2px 12px rgba(224, 53, 104, 0.24);
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+    .card:not(.is-open) .t1 {
       opacity: 1;
+      visibility: visible;
       transform: translateY(0) scale(1);
+      transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s;
+    }
+    .card.is-open .msg-1 { animation-play-state: paused; }
+    .card.is-open:not(.is-ask):not(.is-happy) .t2 {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.9s ease 0.32s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s, visibility 0s 0.32s;
+    }
+    .card.is-ask:not(.is-happy) .t3 {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.5s ease 0.12s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, visibility 0s 0.12s;
+    }
+    .card.is-happy .t4 {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.55s ease 0.12s, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s, visibility 0s 0.12s;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
@@ -111,6 +146,11 @@
     @keyframes pulseText {
       0%, 100% { transform: translateY(0) scale(1); }
       50% { transform: translateY(-3px) scale(1.03); }
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.07); }
+      60% { transform: scale(1.02); }
     }
     .stage {
       width: min(78vw, 290px);
@@ -127,7 +167,7 @@
       overflow: visible;
     }
     .gift-wobble {
-      transform-origin: 140px 270px;
+      transform-origin: 140px 274px;
       animation: wobble 2.8s ease-in-out infinite;
     }
     .card.is-open .gift-wobble {
@@ -146,7 +186,7 @@
       100% { transform: scale(1); }
     }
     #box-lid {
-      transform-origin: 140px 178px;
+      transform-origin: 140px 182px;
       transition: transform 0.78s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease 0.22s;
     }
     .card.is-open #box-lid {
@@ -156,7 +196,7 @@
     }
     #cat-group {
       opacity: 0;
-      transform-origin: 140px 190px;
+      transform-origin: 140px 195px;
       transform: translateY(60px) scale(0.68);
       transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.14s, opacity 0.45s ease 0.14s;
     }
@@ -164,16 +204,16 @@
       opacity: 1;
       transform: translateY(0) scale(1);
     }
-    #ear-l { transform-origin: 105px 80px; animation: earL 2.8s ease-in-out infinite; }
-    #ear-r { transform-origin: 175px 80px; animation: earR 2.8s ease-in-out infinite; }
+    #ear-l { transform-origin: 99px 66px; animation: earL 3s ease-in-out infinite; }
+    #ear-r { transform-origin: 181px 66px; animation: earR 3s ease-in-out infinite; }
     @keyframes earL {
-      0%, 70%, 100% { transform: rotate(0deg); }
-      80% { transform: rotate(-7deg); }
+      0%, 65%, 100% { transform: rotate(0deg); }
+      78% { transform: rotate(-3deg); }
       90% { transform: rotate(2deg); }
     }
     @keyframes earR {
-      0%, 70%, 100% { transform: rotate(0deg); }
-      80% { transform: rotate(7deg); }
+      0%, 65%, 100% { transform: rotate(0deg); }
+      78% { transform: rotate(3deg); }
       90% { transform: rotate(-2deg); }
     }
     .eye {
@@ -183,28 +223,136 @@
     }
     @keyframes blink {
       0%, 92%, 100% { transform: scaleY(1); }
-      96% { transform: scaleY(0.08); }
+      96% { transform: scaleY(0.1); }
+    }
+    #tears {
+      animation: tearTremble 1.9s ease-in-out infinite;
+    }
+    @keyframes tearTremble {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(0.9px); }
+    }
+    #cat-bounce {
+      transform-origin: 140px 180px;
+    }
+    .card.is-happy #cat-bounce {
+      animation: happyBounce 0.9s ease-in-out infinite;
+    }
+    @keyframes happyBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.02); }
+    }
+    .sad-part {
+      transition: opacity 0.28s ease;
+    }
+    .card.is-happy .sad-part {
+      opacity: 0;
+    }
+    .happy-part {
+      opacity: 0;
+      transition: opacity 0.32s ease 0.08s;
+    }
+    .card.is-happy .happy-part {
+      opacity: 1;
+    }
+    .cheek {
+      transition: opacity 0.35s ease, fill 0.35s ease;
+    }
+    .card.is-happy .cheek {
+      opacity: 0.72;
+      fill: #ff789e;
     }
     #bouquet {
-      transform-origin: 140px 192px;
+      transform-origin: 140px 202px;
       animation: sway 3.2s ease-in-out infinite;
     }
     @keyframes sway {
       0%, 100% { transform: rotate(-4deg); }
       50% { transform: rotate(4deg); }
     }
+    .bottom-zone {
+      position: relative;
+      min-height: 54px;
+      width: 100%;
+      display: grid;
+      place-items: center;
+    }
+    .hint-wrap {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+    }
     .hint {
       font-size: 0.92rem;
       font-weight: 600;
       color: #a86477;
-      opacity: 0.85;
-      transition: opacity 0.35s ease, transform 0.35s ease;
       animation: hintFade 2.2s ease-in-out infinite;
     }
-    .card.is-open .hint {
+    .card:not(.is-open) .hint-1 {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s;
+    }
+    .card.is-open:not(.is-ask):not(.is-happy) .hint-2 {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: opacity 0.6s ease 0.85s, transform 0.6s ease 0.85s, visibility 0s 0.85s;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
       opacity: 0;
-      transform: translateY(6px);
+      visibility: hidden;
       pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+    }
+    .card.is-ask:not(.is-happy) .actions {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.45s ease 0.2s, visibility 0s 0.2s;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 11px 30px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-yes {
+      background: linear-gradient(135deg, #ff6b95, #ff4778);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(255, 71, 120, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-yes:active {
+      transform: scale(0.95);
+    }
+    .btn-no {
+      background: #fff0f4;
+      color: #b07686;
+      border: 1.5px solid #f2c4d2;
+      box-shadow: 0 4px 10px rgba(180, 100, 125, 0.12);
+      transition: left 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 10;
+    }
+    .card.is-happy .btn-no {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
     }
     @keyframes hintFade {
       0%, 100% { opacity: 0.55; }
@@ -218,8 +366,10 @@
 
   <main class="card" id="card">
     <div class="title-wrap">
-      <h1 class="msg msg-before">bé eo oi</h1>
-      <h1 class="msg msg-after">anh xin lũi mụi</h1>
+      <div class="t-item t1"><h1 class="msg msg-1">bé eo oi</h1></div>
+      <div class="t-item t2"><h1 class="msg msg-2">anh xin lũi mụi</h1></div>
+      <div class="t-item t3"><h1 class="msg msg-3">Mụi tha lỗi cho anh nha</h1></div>
+      <div class="t-item t4"><h1 class="msg msg-4">Love uuu</h1></div>
     </div>
 
     <div class="stage" id="gift" role="button" tabindex="0" aria-label="Mở hộp quà">
@@ -237,57 +387,94 @@
             <stop offset="0%" stop-color="#ffe7ef" />
             <stop offset="100%" stop-color="#ffc9da" />
           </linearGradient>
+          <clipPath id="headClip">
+            <ellipse cx="140" cy="96" rx="54" ry="45" />
+          </clipPath>
         </defs>
 
-        <ellipse cx="140" cy="288" rx="74" ry="10" fill="#e69fb2" opacity="0.28" />
+        <ellipse cx="140" cy="292" rx="74" ry="10" fill="#e69fb2" opacity="0.28" />
 
         <g class="gift-wobble">
-          <rect x="70" y="172" width="140" height="108" rx="14" fill="#df6b86" />
+          <rect x="70" y="178" width="140" height="106" rx="14" fill="#df6b86" />
 
           <g id="cat-group">
-            <path d="M98 195 C98 148, 182 148, 182 195 Z" fill="#fffaf6" stroke="#c89b96" stroke-width="2.4" stroke-linejoin="round" />
+            <g id="cat-bounce">
+            <path d="M96 198 C96 146, 184 146, 184 198 Z" fill="#fffaf5" stroke="#6c4d39" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M98 188 C100 165, 110 156, 118 154 C112 168, 108 180, 108 192 Z" fill="#9a7150" opacity="0.55" />
+            <path d="M182 188 C180 165, 170 156, 162 154 C168 168, 172 180, 172 192 Z" fill="#9a7150" opacity="0.55" />
 
             <g id="ear-l">
-              <path d="M98 88 L93 52 Q95 45 103 49 L124 68 Z" fill="#fffaf6" stroke="#c89b96" stroke-width="2.4" stroke-linejoin="round" />
-              <path d="M100 82 L97 58 L117 70 Z" fill="#ffb8ca" />
+              <path d="M96 63 Q78 65 81 79 Q90 80 104 73 Z" fill="#7d583b" stroke="#5c3e28" stroke-width="2.2" stroke-linejoin="round" />
             </g>
             <g id="ear-r">
-              <path d="M182 88 L187 52 Q185 45 177 49 L156 68 Z" fill="#fffaf6" stroke="#c89b96" stroke-width="2.4" stroke-linejoin="round" />
-              <path d="M180 82 L183 58 L163 70 Z" fill="#ffb8ca" />
+              <path d="M184 63 Q202 65 199 79 Q190 80 176 73 Z" fill="#7d583b" stroke="#5c3e28" stroke-width="2.2" stroke-linejoin="round" />
             </g>
 
-            <ellipse cx="140" cy="108" rx="48" ry="42" fill="#fffaf6" stroke="#c89b96" stroke-width="2.4" />
-
-            <path d="M111 88 Q119 85 125 89" fill="none" stroke="#c89b96" stroke-width="2" stroke-linecap="round" />
-            <path d="M169 88 Q161 85 155 89" fill="none" stroke="#c89b96" stroke-width="2" stroke-linecap="round" />
-
-            <g class="eye">
-              <ellipse cx="120" cy="105" rx="7.5" ry="9" fill="#462e33" />
-              <circle cx="117.5" cy="101.5" r="2.7" fill="#ffffff" />
-              <circle cx="122.5" cy="108" r="1.4" fill="#ffffff" />
+            <g clip-path="url(#headClip)">
+              <rect x="80" y="45" width="120" height="102" fill="#fffaf5" />
+              <path d="M84 48 L139 48 C134 65, 128 77, 120 84 C107 91, 95 103, 86 119 L84 119 Z" fill="#9a7150" />
+              <path d="M196 48 L141 48 C146 65, 152 77, 160 84 C173 91, 185 103, 194 119 L196 119 Z" fill="#9a7150" />
+              <path d="M123 54 Q126 64 123 72 M110 58 Q114 68 110 77 M98 67 Q102 76 98 85" fill="none" stroke="#5c3e28" stroke-width="2.6" stroke-linecap="round" opacity="0.72" />
+              <path d="M157 54 Q154 64 157 72 M170 58 Q166 68 170 77 M182 67 Q178 76 182 85" fill="none" stroke="#5c3e28" stroke-width="2.6" stroke-linecap="round" opacity="0.72" />
+              <path d="M90 98 Q96 101 99 107 M190 98 Q184 101 181 107" fill="none" stroke="#6d4c33" stroke-width="2" stroke-linecap="round" opacity="0.55" />
             </g>
-            <g class="eye">
-              <ellipse cx="160" cy="105" rx="7.5" ry="9" fill="#462e33" />
-              <circle cx="157.5" cy="101.5" r="2.7" fill="#ffffff" />
-              <circle cx="162.5" cy="108" r="1.4" fill="#ffffff" />
+            <ellipse cx="140" cy="96" rx="54" ry="45" fill="none" stroke="#6c4d39" stroke-width="2.4" />
+
+            <g class="sad-part">
+              <path d="M98 86 Q113 83 125 77" fill="none" stroke="#4a3222" stroke-width="2.1" stroke-linecap="round" />
+              <path d="M182 86 Q167 83 155 77" fill="none" stroke="#4a3222" stroke-width="2.1" stroke-linecap="round" />
+
+              <g class="eye">
+                <circle cx="115" cy="96" r="13.2" fill="#4a3222" />
+                <circle cx="115" cy="96" r="11.2" fill="#1c1210" />
+                <ellipse cx="110.5" cy="91.5" rx="3.4" ry="2.7" transform="rotate(-24 110.5 91.5)" fill="#ffffff" />
+                <circle cx="120" cy="100.5" r="1.4" fill="#ffffff" opacity="0.85" />
+              </g>
+              <g class="eye">
+                <circle cx="165" cy="96" r="13.2" fill="#4a3222" />
+                <circle cx="165" cy="96" r="11.2" fill="#1c1210" />
+                <ellipse cx="160.5" cy="91.5" rx="3.4" ry="2.7" transform="rotate(-24 160.5 91.5)" fill="#ffffff" />
+                <circle cx="170" cy="100.5" r="1.4" fill="#ffffff" opacity="0.85" />
+              </g>
+
+              <g id="tears">
+                <path d="M99 108 Q107 105 115 108 Q123 110 129 107" fill="none" stroke="#33d1ff" stroke-width="6.5" stroke-linecap="round" />
+                <path d="M102 106.5 Q108 104.5 115 106.5" fill="none" stroke="#9beaff" stroke-width="2" stroke-linecap="round" />
+                <path d="M151 107 Q157 110 165 108 Q173 105 181 108" fill="none" stroke="#33d1ff" stroke-width="6.5" stroke-linecap="round" />
+                <path d="M165 106.5 Q172 104.5 178 106.5" fill="none" stroke="#9beaff" stroke-width="2" stroke-linecap="round" />
+              </g>
             </g>
 
-            <ellipse cx="105" cy="117" rx="8.5" ry="5" fill="#ff9bb4" opacity="0.58" />
-            <ellipse cx="175" cy="117" rx="8.5" ry="5" fill="#ff9bb4" opacity="0.58" />
+            <ellipse class="cheek" cx="102" cy="117" rx="8.5" ry="5" fill="#ff9bb4" opacity="0.32" />
+            <ellipse class="cheek" cx="178" cy="117" rx="8.5" ry="5" fill="#ff9bb4" opacity="0.32" />
 
-            <path d="M137 115 Q140 118 143 115 Q140 113 137 115 Z" fill="#ff89a6" />
-            <path d="M133 121 Q136.5 125 140 120 Q143.5 125 147 121" fill="none" stroke="#9b6d6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M134 110 Q140 107 146 110 Q146 114 140 116 Q134 114 134 110 Z" fill="#e58b94" />
+
+            <g class="sad-part">
+              <line x1="140" y1="116" x2="140" y2="122" stroke="#8a625c" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M128 128 Q140 119 152 128" fill="none" stroke="#8a625c" stroke-width="2.1" stroke-linecap="round" />
+              <path d="M135 133 Q140 131 145 133" fill="none" stroke="#d1b5ad" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+
+            <g class="happy-part">
+              <path d="M103 97 Q115 83 127 97" fill="none" stroke="#3d2417" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M153 97 Q165 83 177 97" fill="none" stroke="#3d2417" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M133.5 124.5 Q140 134 146.5 124.5 Z" fill="#ff7b9c" />
+              <path d="M130 122 Q135 127 140 122 Q145 127 150 122" fill="none" stroke="#7d4f4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+
+            <path d="M98 117 L83 115 M98 122 L82 123 M182 117 L197 115 M182 122 L198 123" stroke="#b99c92" stroke-width="1.3" stroke-linecap="round" />
 
             <g id="bouquet">
-              <path d="M122 154 Q114 140 125 135 Q133 142 132 154 Z" fill="#8ad1a6" stroke="#6db389" stroke-width="1.5" />
-              <path d="M158 154 Q166 140 155 135 Q147 142 148 154 Z" fill="#8ad1a6" stroke="#6db389" stroke-width="1.5" />
-              <path d="M140 148 Q140 132 149 133 Q150 144 140 150 Z" fill="#9de0b7" stroke="#6db389" stroke-width="1.5" />
+              <path d="M122 164 Q115 151 125 147 Q132 153 131 164 Z" fill="#8ad1a6" stroke="#6db389" stroke-width="1.4" />
+              <path d="M158 164 Q165 151 155 147 Q148 153 149 164 Z" fill="#8ad1a6" stroke="#6db389" stroke-width="1.4" />
+              <path d="M140 158 Q140 144 148 145 Q149 155 140 160 Z" fill="#9de0b7" stroke="#6db389" stroke-width="1.4" />
 
-              <polygon points="120,152 160,152 140,192" fill="url(#wrapGrad)" stroke="#e09eb2" stroke-width="1.8" stroke-linejoin="round" />
-              <path d="M130 168 Q140 173 150 168" fill="none" stroke="#ff7a98" stroke-width="2.6" stroke-linecap="round" />
-              <circle cx="140" cy="170" r="3" fill="#ff6b8d" />
+              <polygon points="122,162 158,162 140,202" fill="url(#wrapGrad)" stroke="#e09eb2" stroke-width="1.7" stroke-linejoin="round" />
+              <path d="M131 178 Q140 183 149 178" fill="none" stroke="#ff7a98" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="140" cy="180" r="2.8" fill="#ff6b8d" />
 
-              <g transform="translate(128,144)">
+              <g transform="translate(129,155) scale(0.9)">
                 <circle cx="0" cy="-6" r="5.5" fill="#ff8aa6" />
                 <circle cx="6" cy="-2" r="5.5" fill="#ff8aa6" />
                 <circle cx="4" cy="5" r="5.5" fill="#ff8aa6" />
@@ -295,7 +482,7 @@
                 <circle cx="-6" cy="-2" r="5.5" fill="#ff8aa6" />
                 <circle cx="0" cy="0" r="4" fill="#ffe082" />
               </g>
-              <g transform="translate(152,145)">
+              <g transform="translate(151,156) scale(0.88)">
                 <circle cx="0" cy="-5.5" r="5" fill="#ffb399" />
                 <circle cx="5.5" cy="-1.5" r="5" fill="#ffb399" />
                 <circle cx="3.5" cy="5" r="5" fill="#ffb399" />
@@ -303,7 +490,7 @@
                 <circle cx="-5.5" cy="-1.5" r="5" fill="#ffb399" />
                 <circle cx="0" cy="0" r="3.6" fill="#fff099" />
               </g>
-              <g transform="translate(140,134)">
+              <g transform="translate(140,147) scale(0.92)">
                 <circle cx="0" cy="-6" r="5.5" fill="#ff6f91" />
                 <circle cx="6" cy="-2" r="5.5" fill="#ff6f91" />
                 <circle cx="4" cy="5" r="5.5" fill="#ff6f91" />
@@ -313,28 +500,40 @@
               </g>
             </g>
 
-            <ellipse cx="117" cy="172" rx="11" ry="8.5" fill="#fffaf6" stroke="#c89b96" stroke-width="2.2" />
-            <ellipse cx="163" cy="172" rx="11" ry="8.5" fill="#fffaf6" stroke="#c89b96" stroke-width="2.2" />
+            <ellipse cx="117" cy="179" rx="11" ry="8" fill="#fffaf5" stroke="#6c4d39" stroke-width="2" />
+            <ellipse cx="163" cy="179" rx="11" ry="8" fill="#fffaf5" stroke="#6c4d39" stroke-width="2" />
+            </g>
           </g>
 
           <g id="box-front">
-            <rect x="68" y="186" width="144" height="96" rx="14" fill="url(#boxGrad)" />
-            <rect x="128" y="186" width="24" height="96" fill="#fff1e8" />
-            <rect x="68" y="186" width="144" height="10" rx="5" fill="#ff7391" opacity="0.28" />
+            <rect x="68" y="192" width="144" height="92" rx="14" fill="url(#boxGrad)" />
+            <rect x="128" y="192" width="24" height="92" fill="#fff1e8" />
+            <rect x="68" y="192" width="144" height="10" rx="5" fill="#ff7391" opacity="0.28" />
           </g>
 
           <g id="box-lid">
-            <rect x="60" y="160" width="160" height="32" rx="10" fill="url(#lidGrad)" />
-            <rect x="128" y="160" width="24" height="32" fill="#fff1e8" />
-            <path d="M138 160 C112 130, 88 152, 118 160 Z" fill="#fff1e8" stroke="#f6b6c6" stroke-width="1.8" />
-            <path d="M142 160 C168 130, 192 152, 162 160 Z" fill="#fff1e8" stroke="#f6b6c6" stroke-width="1.8" />
-            <circle cx="140" cy="159" r="7" fill="#ffd4e0" stroke="#f6b6c6" stroke-width="1.8" />
+            <rect x="60" y="166" width="160" height="32" rx="10" fill="url(#lidGrad)" />
+            <rect x="128" y="166" width="24" height="32" fill="#fff1e8" />
+            <path d="M138 166 C112 136, 88 158, 118 166 Z" fill="#fff1e8" stroke="#f6b6c6" stroke-width="1.8" />
+            <path d="M142 166 C168 136, 192 158, 162 166 Z" fill="#fff1e8" stroke="#f6b6c6" stroke-width="1.8" />
+            <circle cx="140" cy="165" r="7" fill="#ffd4e0" stroke="#f6b6c6" stroke-width="1.8" />
           </g>
         </g>
       </svg>
     </div>
 
-    <p class="hint">chạm vào hộp quà nha</p>
+    <div class="bottom-zone">
+      <div class="hint-wrap hint-1">
+        <p class="hint">chạm vào hộp quà nha</p>
+      </div>
+      <div class="hint-wrap hint-2" id="hint-next">
+        <p class="hint">chạm tiếp nha</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-yes" id="btn-yes" type="button">Yes</button>
+        <button class="btn btn-no" id="btn-no" type="button">No</button>
+      </div>
+    </div>
   </main>
 
   <script>
@@ -358,9 +557,13 @@
     const ctx = canvas.getContext('2d');
     const card = document.getElementById('card');
     const gift = document.getElementById('gift');
+    const hintNext = document.getElementById('hint-next');
+    const btnYes = document.getElementById('btn-yes');
+    const btnNo = document.getElementById('btn-no');
     let particles = [];
     let rafId = null;
-    let opened = false;
+    let step = 1;
+    let openedAt = 0;
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -379,21 +582,25 @@
       ctx.fill();
     }
 
-    function burst(cx, cy, count) {
-      const pal = ['#ff6b8d', '#ff99b4', '#ffc2d1', '#ffd6a5', '#bde0fe', '#ffafcc'];
+    function burst(cx, cy, count, loveMode = false) {
+      const pal = loveMode
+        ? ['#ff4778', '#ff6b95', '#ff99b4', '#ffc2d1', '#ffd6a5', '#ffafcc']
+        : ['#ff6b8d', '#ff99b4', '#ffc2d1', '#ffd6a5', '#bde0fe', '#ffafcc'];
       for (let i = 0; i < count; i++) {
-        const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.1;
-        const spd = 3.2 + Math.random() * 5.8;
+        const ang = loveMode
+          ? -Math.PI + Math.random() * Math.PI * 2
+          : -Math.PI / 2 + (Math.random() - 0.5) * 2.1;
+        const spd = (loveMode ? 2.6 : 3.2) + Math.random() * (loveMode ? 5.2 : 5.8);
         particles.push({
           x: cx,
           y: cy,
           vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 1.4,
-          g: 0.11 + Math.random() * 0.05,
+          vy: Math.sin(ang) * spd - (loveMode ? 1.8 : 1.4),
+          g: loveMode ? 0.08 + Math.random() * 0.04 : 0.11 + Math.random() * 0.05,
           r: Math.random() * Math.PI * 2,
           vr: (Math.random() - 0.5) * 0.18,
           size: 5 + Math.random() * 6,
-          type: i % 3,
+          type: loveMode ? (i % 4 === 0 ? 2 : 0) : i % 3,
           color: pal[i % pal.length],
           a: 1
         });
@@ -439,24 +646,88 @@
       }
     }
 
-    function openGift() {
+    function goAsk() {
+      if (step !== 2 || Date.now() - openedAt < 450) return;
+      step = 3;
+      card.classList.add('is-ask');
+    }
+
+    function handleStage() {
       const rect = gift.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height * 0.52;
-      if (!opened) {
-        opened = true;
+      if (step === 1) {
+        step = 2;
+        openedAt = Date.now();
         card.classList.add('is-open');
         burst(cx, cy, 52);
-      } else {
-        burst(cx, cy - 20, 14);
+      } else if (step === 2) {
+        goAsk();
+      } else if (step === 4) {
+        burst(cx, cy - 34, 24, true);
       }
     }
 
-    gift.addEventListener('click', openGift);
+    function moveNo(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      if (step !== 3) return;
+      const r = btnNo.getBoundingClientRect();
+      if (btnNo.style.position !== 'fixed') {
+        btnNo.style.position = 'fixed';
+        btnNo.style.left = r.left + 'px';
+        btnNo.style.top = r.top + 'px';
+        btnNo.style.margin = '0';
+        void btnNo.offsetWidth;
+      }
+      const pad = 16;
+      const maxX = Math.max(pad, innerWidth - r.width - pad);
+      const maxY = Math.max(pad, innerHeight - r.height - pad);
+      const pt = e?.touches?.[0] || e;
+      const px = pt?.clientX ?? r.left + r.width / 2;
+      const py = pt?.clientY ?? r.top + r.height / 2;
+      const yr = btnYes.getBoundingClientRect();
+      let nx = pad, ny = pad;
+      for (let i = 0; i < 20; i++) {
+        const cx = pad + Math.random() * (maxX - pad);
+        const cy = pad + Math.random() * (maxY - pad);
+        const farPointer = Math.hypot(cx + r.width / 2 - px, cy + r.height / 2 - py) > 90;
+        const clearYes = cx + r.width < yr.left - 12 || cx > yr.right + 12 || cy + r.height < yr.top - 12 || cy > yr.bottom + 12;
+        nx = cx;
+        ny = cy;
+        if (farPointer && clearYes) break;
+      }
+      btnNo.style.left = Math.round(nx) + 'px';
+      btnNo.style.top = Math.round(ny) + 'px';
+    }
+
+    ['mouseenter', 'pointerenter', 'pointerdown', 'click'].forEach((ev) => {
+      btnNo.addEventListener(ev, moveNo);
+    });
+    btnNo.addEventListener('touchstart', moveNo, { passive: false });
+    btnNo.addEventListener('focus', () => {
+      btnNo.blur();
+      moveNo();
+    });
+
+    btnYes.addEventListener('click', () => {
+      if (step !== 3) return;
+      step = 4;
+      card.classList.remove('is-ask');
+      card.classList.add('is-happy');
+      canvas.style.zIndex = '0';
+      const rect = gift.getBoundingClientRect();
+      burst(rect.left + rect.width / 2, rect.top + rect.height * 0.36, 62, true);
+    });
+
+    hintNext.addEventListener('click', goAsk);
+    gift.addEventListener('click', handleStage);
     gift.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openGift();
+        handleStage();
       }
     });
   </script>
